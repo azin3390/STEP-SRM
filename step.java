@@ -1,60 +1,28 @@
-import java.util.Arrays;
+import java.util.HashMap;
 
 class Solution {
 
-    int[][] threeSum(int[] nums) {
+    int subarraySum(int[] nums, int k) {
 
-        Arrays.sort(nums);
+        HashMap<Integer, Integer> map = new HashMap<>();
 
-        int[][] temp = new int[nums.length * nums.length][3];
+        map.put(0, 1);
+
+        int currentSum = 0;
         int count = 0;
 
-        for (int i = 0; i < nums.length - 2; i++) {
+        for (int i = 0; i < nums.length; i++) {
 
-            if (i > 0 && nums[i] == nums[i - 1]) {
-                continue;
+            currentSum = currentSum + nums[i];
+
+            if (map.containsKey(currentSum - k)) {
+                count = count + map.get(currentSum - k);
             }
 
-            int left = i + 1;
-            int right = nums.length - 1;
-
-            while (left < right) {
-
-                int sum = nums[i] + nums[left] + nums[right];
-
-                if (sum == 0) {
-
-                    temp[count][0] = nums[i];
-                    temp[count][1] = nums[left];
-                    temp[count][2] = nums[right];
-                    count++;
-
-                    while (left < right && nums[left] == nums[left + 1]) {
-                        left++;
-                    }
-
-                    while (left < right && nums[right] == nums[right - 1]) {
-                        right--;
-                    }
-
-                    left++;
-                    right--;
-
-                } else if (sum < 0) {
-                    left++;
-                } else {
-                    right--;
-                }
-            }
+            map.put(currentSum, map.getOrDefault(currentSum, 0) + 1);
         }
 
-        int[][] result = new int[count][3];
-
-        for (int i = 0; i < count; i++) {
-            result[i] = temp[i];
-        }
-
-        return result;
+        return count;
     }
 }
 
@@ -62,22 +30,11 @@ public class step {
 
     public static void main(String[] args) {
 
-        int[] nums = {-1, 0, 1, 2, -1, -4};
+        int[] nums = {1, 1, 1};
+        int k = 2;
 
         Solution s = new Solution();
 
-        int[][] result = s.threeSum(nums);
-
-        System.out.print("[");
-
-        for (int i = 0; i < result.length; i++) {
-            System.out.print(Arrays.toString(result[i]));
-
-            if (i < result.length - 1) {
-                System.out.print(", ");
-            }
-        }
-
-        System.out.println("]");
+        System.out.println(s.subarraySum(nums, k));
     }
 }
