@@ -1,31 +1,68 @@
-public class step {
+import java.util.Arrays;
 
-    private static double rowAverage(int[] row) {
+class Candidate implements Comparable<Candidate> {
 
-        int sum = 0;
+    private String name;
+    private double cgpa;
+    private int codingScore;
 
-        for (int score : row) {
-            sum = sum + score;
-        }
-
-        return (double) sum / row.length;
+    public Candidate(String name, double cgpa, int codingScore) {
+        this.name = name;
+        this.cgpa = cgpa;
+        this.codingScore = codingScore;
     }
 
-    static String classifyRows(int[][] seatingScores, int threshold) {
+    static boolean isEligible(double cgpa) {
+        return cgpa >= 7.0;
+    }
+
+    static boolean isEligible(double cgpa, int codingScore) {
+        return cgpa >= 6.5 && codingScore >= 60;
+    }
+
+    double getCompositeScore() {
+        return cgpa * 10 + codingScore / 2.0;
+    }
+
+    public int compareTo(Candidate other) {
+        return Double.compare(other.getCompositeScore(), this.getCompositeScore());
+    }
+
+    String getName() {
+        return name;
+    }
+}
+
+public class step {
+
+    static String shortlistAndRank(Candidate[] candidates) {
+
+        Candidate[] shortlisted = new Candidate[candidates.length];
+        int count = 0;
+
+        for (Candidate candidate : candidates) {
+
+            if (Candidate.isEligible(candidate.cgpa) ||
+                Candidate.isEligible(candidate.cgpa, candidate.codingScore)) {
+
+                shortlisted[count] = candidate;
+                count++;
+            }
+        }
+
+        shortlisted = Arrays.copyOf(shortlisted, count);
+
+        Arrays.sort(shortlisted);
 
         String result = "";
 
-        for (int i = 0; i < seatingScores.length; i++) {
+        for (int i = 0; i < shortlisted.length; i++) {
 
-            double average = rowAverage(seatingScores[i]);
+            result = result + (i + 1) + ". "
+                    + shortlisted[i].getName()
+                    + " (" + shortlisted[i].getCompositeScore() + ")";
 
-            if (average < threshold) {
-                result = result + "Row " + i + ": Quiet Zone";
-            } else {
-                result = result + "Row " + i + ": Buzzing Zone";
-            }
-
-            if (i < seatingScores.length - 1) {
+            if (i < shortlisted.length - 1) {
                 result = result + " | ";
             }
         }
@@ -35,14 +72,13 @@ public class step {
 
     public static void main(String[] args) {
 
-        int[][] seatingScores = {
-            {40, 50, 45},
-            {85, 90, 95},
-            {30, 20, 25}
+        Candidate[] candidates = {
+            new Candidate("Aisha", 8.2, 40),
+            new Candidate("Rohit", 6.8, 65),
+            new Candidate("Meena", 6.0, 90),
+            new Candidate("Karan", 7.5, 20)
         };
 
-        int threshold = 60;
-
-        System.out.println(classifyRows(seatingScores, threshold));
+        System.out.println(shortlistAndRank(candidates));
     }
 }
