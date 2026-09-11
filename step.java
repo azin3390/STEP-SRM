@@ -1,16 +1,24 @@
 class Solution {
 
-    int[] rotateArray(int[] nums, int k) {
+    int[] productExceptSelf(int[] nums) {
 
-        k = k % nums.length;
+        int[] answer = new int[nums.length];
 
-        int[] newArray = new int[nums.length];
+        int product = 1;
 
         for (int i = 0; i < nums.length; i++) {
-            newArray[(i + k) % nums.length] = nums[i];
+            answer[i] = product;
+            product = product * nums[i];
         }
 
-        return newArray;
+        product = 1;
+
+        for (int i = nums.length - 1; i >= 0; i--) {
+            answer[i] = answer[i] * product;
+            product = product * nums[i];
+        }
+
+        return answer;
     }
 }
 
@@ -18,12 +26,11 @@ public class step {
 
     public static void main(String[] args) {
 
-        int[] nums = {1, 2, 3, 4, 5, 6, 7};
-        int k = 3;
+        int[] nums = {1, 2, 3, 4};
 
         Solution s = new Solution();
 
-        int[] result = s.rotateArray(nums, k);
+        int[] result = s.productExceptSelf(nums);
 
         System.out.print("[");
 
