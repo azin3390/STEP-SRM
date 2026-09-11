@@ -1,17 +1,24 @@
 class Solution {
 
-    int[] twoSum(int[] nums, int target) {
+    int maxProfit(int[] prices) {
 
-        for (int i = 0; i < nums.length; i++) {
-            for (int j = i + 1; j < nums.length; j++) {
+        int minPrice = prices[0];
+        int maxProfit = 0;
 
-                if (nums[i] + nums[j] == target) {
-                    return new int[]{i, j};
-                }
+        for (int i = 1; i < prices.length; i++) {
+
+            if (prices[i] < minPrice) {
+                minPrice = prices[i];
+            }
+
+            int profit = prices[i] - minPrice;
+
+            if (profit > maxProfit) {
+                maxProfit = profit;
             }
         }
 
-        return new int[]{};
+        return maxProfit;
     }
 }
 
@@ -19,12 +26,10 @@ public class step {
 
     public static void main(String[] args) {
 
-        int[] nums = {2, 7, 11, 15};
-        int target = 9;
+        int[] prices = {7, 1, 5, 3, 6, 4};
 
         Solution s = new Solution();
-        int[] result = s.twoSum(nums, target);
 
-        System.out.println("[" + result[0] + ", " + result[1] + "]");
+        System.out.println(s.maxProfit(prices));
     }
 }
