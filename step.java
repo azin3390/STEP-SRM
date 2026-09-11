@@ -1,24 +1,30 @@
 public class step {
 
-    static String findDuplicatePick(String[] playerNames) {
+    static String findMinMaxSpread(int[] scores) {
 
-        for (int i = 0; i < playerNames.length; i++) {
+        int min = scores[0];
+        int max = scores[0];
 
-            for (int j = i + 1; j < playerNames.length; j++) {
+        for (int i = 1; i < scores.length; i++) {
 
-                if (playerNames[i].equals(playerNames[j])) {
-                    return "Duplicate Found: " + playerNames[i];
-                }
+            if (scores[i] < min) {
+                min = scores[i];
+            }
+
+            if (scores[i] > max) {
+                max = scores[i];
             }
         }
 
-        return "No Duplicates Found";
+        int spread = max - min;
+
+        return "Min: " + min + " | Max: " + max + " | Spread: " + spread;
     }
 
     public static void main(String[] args) {
 
-        String[] playerNames = {"Kohli", "Bumrah", "Kohli", "Rohit"};
+        int[] scores = {45, 82, 79, 90, 33, 90, 61};
 
-        System.out.println(findDuplicatePick(playerNames));
+        System.out.println(findMinMaxSpread(scores));
     }
 }
