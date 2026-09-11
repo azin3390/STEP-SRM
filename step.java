@@ -1,30 +1,48 @@
 public class step {
 
-    static String findMinMaxSpread(int[] scores) {
+    private static double rowAverage(int[] row) {
 
-        int min = scores[0];
-        int max = scores[0];
+        int sum = 0;
 
-        for (int i = 1; i < scores.length; i++) {
+        for (int runs : row) {
+            sum = sum + runs;
+        }
 
-            if (scores[i] < min) {
-                min = scores[i];
+        return (double) sum / row.length;
+    }
+
+    static String classifyMatches(int[][] runsPerOver, int threshold) {
+
+        String result = "";
+
+        for (int i = 0; i < runsPerOver.length; i++) {
+
+            double average = rowAverage(runsPerOver[i]);
+
+            if (average >= threshold) {
+                result = result + "Match " + i + ": Power Surge";
+            } else {
+                result = result + "Match " + i + ": Normal";
             }
 
-            if (scores[i] > max) {
-                max = scores[i];
+            if (i < runsPerOver.length - 1) {
+                result = result + " | ";
             }
         }
 
-        int spread = max - min;
-
-        return "Min: " + min + " | Max: " + max + " | Spread: " + spread;
+        return result;
     }
 
     public static void main(String[] args) {
 
-        int[] scores = {45, 82, 79, 90, 33, 90, 61};
+        int[][] runsPerOver = {
+            {4, 6, 8},
+            {10, 12, 14},
+            {2, 3, 1}
+        };
 
-        System.out.println(findMinMaxSpread(scores));
+        int threshold = 8;
+
+        System.out.println(classifyMatches(runsPerOver, threshold));
     }
 }
