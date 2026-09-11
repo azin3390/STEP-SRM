@@ -1,24 +1,60 @@
+import java.util.Arrays;
+
 class Solution {
 
-    int maxSubArray(int[] nums) {
+    int[][] threeSum(int[] nums) {
 
-        int currentSum = nums[0];
-        int maxSum = nums[0];
+        Arrays.sort(nums);
 
-        for (int i = 1; i < nums.length; i++) {
+        int[][] temp = new int[nums.length * nums.length][3];
+        int count = 0;
 
-            if (currentSum + nums[i] > nums[i]) {
-                currentSum = currentSum + nums[i];
-            } else {
-                currentSum = nums[i];
+        for (int i = 0; i < nums.length - 2; i++) {
+
+            if (i > 0 && nums[i] == nums[i - 1]) {
+                continue;
             }
 
-            if (currentSum > maxSum) {
-                maxSum = currentSum;
+            int left = i + 1;
+            int right = nums.length - 1;
+
+            while (left < right) {
+
+                int sum = nums[i] + nums[left] + nums[right];
+
+                if (sum == 0) {
+
+                    temp[count][0] = nums[i];
+                    temp[count][1] = nums[left];
+                    temp[count][2] = nums[right];
+                    count++;
+
+                    while (left < right && nums[left] == nums[left + 1]) {
+                        left++;
+                    }
+
+                    while (left < right && nums[right] == nums[right - 1]) {
+                        right--;
+                    }
+
+                    left++;
+                    right--;
+
+                } else if (sum < 0) {
+                    left++;
+                } else {
+                    right--;
+                }
             }
         }
 
-        return maxSum;
+        int[][] result = new int[count][3];
+
+        for (int i = 0; i < count; i++) {
+            result[i] = temp[i];
+        }
+
+        return result;
     }
 }
 
@@ -26,10 +62,22 @@ public class step {
 
     public static void main(String[] args) {
 
-        int[] nums = {-2, 1, -3, 4, -1, 2, 1, -5, 4};
+        int[] nums = {-1, 0, 1, 2, -1, -4};
 
         Solution s = new Solution();
 
-        System.out.println(s.maxSubArray(nums));
+        int[][] result = s.threeSum(nums);
+
+        System.out.print("[");
+
+        for (int i = 0; i < result.length; i++) {
+            System.out.print(Arrays.toString(result[i]));
+
+            if (i < result.length - 1) {
+                System.out.print(", ");
+            }
+        }
+
+        System.out.println("]");
     }
 }
