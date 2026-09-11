@@ -1,28 +1,22 @@
-import java.util.HashMap;
-
 class Solution {
 
-    int subarraySum(int[] nums, int k) {
+    int findMin(int[] nums) {
 
-        HashMap<Integer, Integer> map = new HashMap<>();
+        int left = 0;
+        int right = nums.length - 1;
 
-        map.put(0, 1);
+        while (left < right) {
 
-        int currentSum = 0;
-        int count = 0;
+            int mid = left + (right - left) / 2;
 
-        for (int i = 0; i < nums.length; i++) {
-
-            currentSum = currentSum + nums[i];
-
-            if (map.containsKey(currentSum - k)) {
-                count = count + map.get(currentSum - k);
+            if (nums[mid] > nums[right]) {
+                left = mid + 1;
+            } else {
+                right = mid;
             }
-
-            map.put(currentSum, map.getOrDefault(currentSum, 0) + 1);
         }
 
-        return count;
+        return nums[left];
     }
 }
 
@@ -30,11 +24,10 @@ public class step {
 
     public static void main(String[] args) {
 
-        int[] nums = {1, 1, 1};
-        int k = 2;
+        int[] nums = {3, 4, 5, 1, 2};
 
         Solution s = new Solution();
 
-        System.out.println(s.subarraySum(nums, k));
+        System.out.println(s.findMin(nums));
     }
 }
