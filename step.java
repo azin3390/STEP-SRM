@@ -1,20 +1,24 @@
-import java.util.Arrays;
-
 public class step {
 
-    static void curveScores(int[] scores, int bonus) {
+    static String findDuplicateTeam(String[] teamNames) {
 
-        for (int i = 0; i < scores.length; i++) {
-            scores[i] = scores[i] + bonus;
+        for (int i = 0; i < teamNames.length; i++) {
+
+            for (int j = i + 1; j < teamNames.length; j++) {
+
+                if (teamNames[i].equals(teamNames[j])) {
+                    return "Duplicate Found: " + teamNames[i];
+                }
+            }
         }
+
+        return "No Duplicates Found";
     }
 
     public static void main(String[] args) {
 
-        int[] scores = {70, 85, 60};
+        String[] teamNames = {"ByteForce", "CodeCrafters", "ByteForce"};
 
-        curveScores(scores, 10);
-
-        System.out.println(Arrays.toString(scores));
+        System.out.println(findDuplicateTeam(teamNames));
     }
 }
