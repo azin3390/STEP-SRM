@@ -1,24 +1,36 @@
+import java.util.Arrays;
+
 public class step {
 
-    static String findDuplicateTeam(String[] teamNames) {
+    static int[] findTopThreeScores(int[] scores) {
 
-        for (int i = 0; i < teamNames.length; i++) {
+        int first = Integer.MIN_VALUE;
+        int second = Integer.MIN_VALUE;
+        int third = Integer.MIN_VALUE;
 
-            for (int j = i + 1; j < teamNames.length; j++) {
+        for (int score : scores) {
 
-                if (teamNames[i].equals(teamNames[j])) {
-                    return "Duplicate Found: " + teamNames[i];
-                }
+            if (score >= first) {
+                third = second;
+                second = first;
+                first = score;
+            } else if (score >= second) {
+                third = second;
+                second = score;
+            } else if (score > third) {
+                third = score;
             }
         }
 
-        return "No Duplicates Found";
+        return new int[]{first, second, third};
     }
 
     public static void main(String[] args) {
 
-        String[] teamNames = {"ByteForce", "CodeCrafters", "ByteForce"};
+        int[] scores = {45, 82, 79, 90, 33, 90, 61};
 
-        System.out.println(findDuplicateTeam(teamNames));
+        int[] result = findTopThreeScores(scores);
+
+        System.out.println(Arrays.toString(result));
     }
 }
