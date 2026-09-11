@@ -1,39 +1,16 @@
 class Solution {
 
-    int[] mergeSortedArrays(int[] arr1, int[] arr2) {
+    int[] rotateArray(int[] nums, int k) {
 
-        int[] result = new int[arr1.length + arr2.length];
+        k = k % nums.length;
 
-        int i = 0;
-        int j = 0;
-        int k = 0;
+        int[] newArray = new int[nums.length];
 
-        while (i < arr1.length && j < arr2.length) {
-
-            if (arr1[i] < arr2[j]) {
-                result[k] = arr1[i];
-                i++;
-            } else {
-                result[k] = arr2[j];
-                j++;
-            }
-
-            k++;
+        for (int i = 0; i < nums.length; i++) {
+            newArray[(i + k) % nums.length] = nums[i];
         }
 
-        while (i < arr1.length) {
-            result[k] = arr1[i];
-            i++;
-            k++;
-        }
-
-        while (j < arr2.length) {
-            result[k] = arr2[j];
-            j++;
-            k++;
-        }
-
-        return result;
+        return newArray;
     }
 }
 
@@ -41,12 +18,12 @@ public class step {
 
     public static void main(String[] args) {
 
-        int[] arr1 = {1, 3, 5};
-        int[] arr2 = {2, 4, 6};
+        int[] nums = {1, 2, 3, 4, 5, 6, 7};
+        int k = 3;
 
         Solution s = new Solution();
 
-        int[] result = s.mergeSortedArrays(arr1, arr2);
+        int[] result = s.rotateArray(nums, k);
 
         System.out.print("[");
 
