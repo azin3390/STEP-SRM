@@ -1,84 +1,19 @@
 import java.util.Arrays;
 
-class Candidate implements Comparable<Candidate> {
-
-    private String name;
-    private double cgpa;
-    private int codingScore;
-
-    public Candidate(String name, double cgpa, int codingScore) {
-        this.name = name;
-        this.cgpa = cgpa;
-        this.codingScore = codingScore;
-    }
-
-    static boolean isEligible(double cgpa) {
-        return cgpa >= 7.0;
-    }
-
-    static boolean isEligible(double cgpa, int codingScore) {
-        return cgpa >= 6.5 && codingScore >= 60;
-    }
-
-    double getCompositeScore() {
-        return cgpa * 10 + codingScore / 2.0;
-    }
-
-    public int compareTo(Candidate other) {
-        return Double.compare(other.getCompositeScore(), this.getCompositeScore());
-    }
-
-    String getName() {
-        return name;
-    }
-}
-
 public class step {
 
-    static String shortlistAndRank(Candidate[] candidates) {
+    static void applyMultipliers(double[] playerScores, int captainIndex, int viceCaptainIndex) {
 
-        Candidate[] shortlisted = new Candidate[candidates.length];
-        int count = 0;
-
-        for (Candidate candidate : candidates) {
-
-            if (Candidate.isEligible(candidate.cgpa) ||
-                Candidate.isEligible(candidate.cgpa, candidate.codingScore)) {
-
-                shortlisted[count] = candidate;
-                count++;
-            }
-        }
-
-        shortlisted = Arrays.copyOf(shortlisted, count);
-
-        Arrays.sort(shortlisted);
-
-        String result = "";
-
-        for (int i = 0; i < shortlisted.length; i++) {
-
-            result = result + (i + 1) + ". "
-                    + shortlisted[i].getName()
-                    + " (" + shortlisted[i].getCompositeScore() + ")";
-
-            if (i < shortlisted.length - 1) {
-                result = result + " | ";
-            }
-        }
-
-        return result;
+        playerScores[captainIndex] = playerScores[captainIndex] * 2;
+        playerScores[viceCaptainIndex] = playerScores[viceCaptainIndex] * 1.5;
     }
 
     public static void main(String[] args) {
 
-        Candidate[] candidates = {
-            new Candidate("Aisha", 8.2, 40),
-            new Candidate("Rohit", 6.8, 65),
-            new Candidate("Meena", 6.0, 90),
-            new Candidate("Karan", 7.5, 20)
-        };
+        double[] scores = {40, 55, 30, 62};
 
-        System.out.println(shortlistAndRank(candidates));
+        applyMultipliers(scores, 1, 3);
+
+        System.out.println(Arrays.toString(scores));
     }
 }
