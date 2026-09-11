@@ -1,24 +1,24 @@
 class Solution {
 
-    int[] productExceptSelf(int[] nums) {
+    int maxSubArray(int[] nums) {
 
-        int[] answer = new int[nums.length];
+        int currentSum = nums[0];
+        int maxSum = nums[0];
 
-        int product = 1;
+        for (int i = 1; i < nums.length; i++) {
 
-        for (int i = 0; i < nums.length; i++) {
-            answer[i] = product;
-            product = product * nums[i];
+            if (currentSum + nums[i] > nums[i]) {
+                currentSum = currentSum + nums[i];
+            } else {
+                currentSum = nums[i];
+            }
+
+            if (currentSum > maxSum) {
+                maxSum = currentSum;
+            }
         }
 
-        product = 1;
-
-        for (int i = nums.length - 1; i >= 0; i--) {
-            answer[i] = answer[i] * product;
-            product = product * nums[i];
-        }
-
-        return answer;
+        return maxSum;
     }
 }
 
@@ -26,22 +26,10 @@ public class step {
 
     public static void main(String[] args) {
 
-        int[] nums = {1, 2, 3, 4};
+        int[] nums = {-2, 1, -3, 4, -1, 2, 1, -5, 4};
 
         Solution s = new Solution();
 
-        int[] result = s.productExceptSelf(nums);
-
-        System.out.print("[");
-
-        for (int i = 0; i < result.length; i++) {
-            System.out.print(result[i]);
-
-            if (i < result.length - 1) {
-                System.out.print(", ");
-            }
-        }
-
-        System.out.println("]");
+        System.out.println(s.maxSubArray(nums));
     }
 }
