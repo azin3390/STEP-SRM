@@ -1,35 +1,30 @@
-import java.util.Random;
-import java.util.Scanner;
+class Solution {
+
+    int[] twoSum(int[] nums, int target) {
+
+        for (int i = 0; i < nums.length; i++) {
+            for (int j = i + 1; j < nums.length; j++) {
+
+                if (nums[i] + nums[j] == target) {
+                    return new int[]{i, j};
+                }
+            }
+        }
+
+        return new int[]{};
+    }
+}
 
 public class step {
 
-    public static String playRound(String player, String computer) {
-
-        if (player.equals(computer))
-            return "Draw";
-
-        if ((player.equals("Rock") && computer.equals("Scissors")) ||
-            (player.equals("Paper") && computer.equals("Rock")) ||
-            (player.equals("Scissors") && computer.equals("Paper")))
-            return "Player Wins";
-
-        return "Computer Wins";
-    }
-
     public static void main(String[] args) {
 
-        Scanner sc = new Scanner(System.in);
-        Random r = new Random();
+        int[] nums = {2, 7, 11, 15};
+        int target = 9;
 
-        String[] moves = {"Rock", "Paper", "Scissors"};
+        Solution s = new Solution();
+        int[] result = s.twoSum(nums, target);
 
-        for (int i = 1; i <= 5; i++) {
-            System.out.print("Enter move: ");
-            String player = sc.nextLine();
-
-            String computer = moves[r.nextInt(3)];
-
-            System.out.println(playRound(player, computer));
-        }
+        System.out.println("[" + result[0] + ", " + result[1] + "]");
     }
 }
