@@ -1,17 +1,39 @@
 class Solution {
 
-    boolean containsDuplicate(int[] nums) {
+    int[] mergeSortedArrays(int[] arr1, int[] arr2) {
 
-        for (int i = 0; i < nums.length; i++) {
-            for (int j = i + 1; j < nums.length; j++) {
+        int[] result = new int[arr1.length + arr2.length];
 
-                if (nums[i] == nums[j]) {
-                    return true;
-                }
+        int i = 0;
+        int j = 0;
+        int k = 0;
+
+        while (i < arr1.length && j < arr2.length) {
+
+            if (arr1[i] < arr2[j]) {
+                result[k] = arr1[i];
+                i++;
+            } else {
+                result[k] = arr2[j];
+                j++;
             }
+
+            k++;
         }
 
-        return false;
+        while (i < arr1.length) {
+            result[k] = arr1[i];
+            i++;
+            k++;
+        }
+
+        while (j < arr2.length) {
+            result[k] = arr2[j];
+            j++;
+            k++;
+        }
+
+        return result;
     }
 }
 
@@ -19,10 +41,23 @@ public class step {
 
     public static void main(String[] args) {
 
-        int[] nums = {1, 2, 3, 1};
+        int[] arr1 = {1, 3, 5};
+        int[] arr2 = {2, 4, 6};
 
         Solution s = new Solution();
 
-        System.out.println(s.containsDuplicate(nums));
+        int[] result = s.mergeSortedArrays(arr1, arr2);
+
+        System.out.print("[");
+
+        for (int i = 0; i < result.length; i++) {
+            System.out.print(result[i]);
+
+            if (i < result.length - 1) {
+                System.out.print(", ");
+            }
+        }
+
+        System.out.println("]");
     }
 }
