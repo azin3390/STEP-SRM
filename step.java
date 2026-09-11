@@ -1,24 +1,17 @@
 class Solution {
 
-    int maxProfit(int[] prices) {
+    boolean containsDuplicate(int[] nums) {
 
-        int minPrice = prices[0];
-        int maxProfit = 0;
+        for (int i = 0; i < nums.length; i++) {
+            for (int j = i + 1; j < nums.length; j++) {
 
-        for (int i = 1; i < prices.length; i++) {
-
-            if (prices[i] < minPrice) {
-                minPrice = prices[i];
-            }
-
-            int profit = prices[i] - minPrice;
-
-            if (profit > maxProfit) {
-                maxProfit = profit;
+                if (nums[i] == nums[j]) {
+                    return true;
+                }
             }
         }
 
-        return maxProfit;
+        return false;
     }
 }
 
@@ -26,10 +19,10 @@ public class step {
 
     public static void main(String[] args) {
 
-        int[] prices = {7, 1, 5, 3, 6, 4};
+        int[] nums = {1, 2, 3, 1};
 
         Solution s = new Solution();
 
-        System.out.println(s.maxProfit(prices));
+        System.out.println(s.containsDuplicate(nums));
     }
 }
